@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: super-ai-bot
+    env: docker
+    repo: https://github.com/arahid466-hub/repository-name3
+    branch: main
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENAI_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true

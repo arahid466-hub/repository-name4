@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+# System dependencies install karo
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Requirements copy karo
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Saara code copy karo
+COPY . .
+
+# Log file create karo
+RUN touch error.log && chmod 666 error.log
+
+# Port expose karo
+EXPOSE 5000
+
+# App run karo
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--timeout", "120", "main:app"]
